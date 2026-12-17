@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { copiarTexto } from "@/lib/copiar";
 import { Calculator, Moon, Sun, Lock, LogOut } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -254,7 +255,7 @@ const Index = () => {
     }
 
     try {
-      await navigator.clipboard.writeText(mensagem);
+      await copiarTexto(mensagem);
       toast({
         title: "Copiado!",
         description: "Mensagem copiada para a área de transferência"
@@ -345,7 +346,7 @@ const Index = () => {
     }
 
     try {
-      await navigator.clipboard.writeText(mensagemAcordo);
+      await copiarTexto(mensagemAcordo);
       toast({
         title: "Copiado!",
         description: "Mensagem do acordo copiada para a área de transferência"
